@@ -3,20 +3,20 @@
 #Wie am besten Damit arbeiten?
 
 #1.Datenbank verstehen(insertscript, prozeduren, trigger)
-#In diesem Projekt habe ich alles in Prozeduren gepackt damit unser Backend(Java oder C++) mit Callable Statements arbeiten kann.
-#trigger dienen zur Protokolierung und daten sicherung.
+##In diesem Projekt habe ich alles in Prozeduren gepackt damit unser Backend(Java oder C++) mit Callable Statements arbeiten kann.
+##trigger dienen zur Protokolierung und daten sicherung.
 
 #2.Projekt als Zip downloaden.
 
 #3.Zip entpacken :) - sonst meckert der Grosser Entrupp ueber uns.
 
 #4.Eigene Ideen miteinbauen 
-#oder ein Frontend bauen 
-#oder die Webseite verschoenern 
-#oder ein PHP Backend bauen 
-#oder Ein Java oder C++ Socket bauen(als Backend und zur Kommunikation zur Datenbank). Siehe Software von Herr Digga.
-#oder Technische Anforderungen wie Server, protokolle(http(s)...), 
-#oder was auch immer cool dazu waere - Es ist Open Source ;)
+##oder ein Frontend bauen 
+##oder die Webseite verschoenern 
+##oder ein PHP Backend bauen 
+##oder Ein Java oder C++ Socket bauen(als Backend und zur Kommunikation zur Datenbank). Siehe Software von Herr Digga.
+##oder Technische Anforderungen wie Server, protokolle(http(s)...), 
+##oder was auch immer cool dazu waere - Es ist Open Source ;)
 
-#Arbeiten mit KI ist erlaubt! - ABER bitte erstmal das Projekt verstehen
-#Information Gattering ist der Wichtigste Schritt als Informatiker!!!
+#69.Arbeiten mit KI ist erlaubt! - ABER bitte erstmal das Projekt verstehen
+##Information Gattering ist der Wichtigste Schritt als Informatiker!!!
