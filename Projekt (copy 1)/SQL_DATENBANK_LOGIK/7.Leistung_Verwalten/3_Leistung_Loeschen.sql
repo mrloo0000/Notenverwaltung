@@ -1,0 +1,2 @@
+-- gleiches prinzip wie bei leistungen aendern, bsp: eine leistung wird ueberfluessig -> loeschen
+-- nach abschluss eines halbjahres koennen alle leistungen geloescht werden -> quartalsnoten sind relevant

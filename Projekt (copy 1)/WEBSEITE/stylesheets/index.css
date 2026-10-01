@@ -1,0 +1,28 @@
+body{
+    background-color: aqua;
+}
+
+#ueberschrift{
+    color:red;
+    text-align: center;
+}
+
+#unter_ueberschrift{
+    text-align: center;
+    color:blue;
+    background-image: radial-gradient(red, yellow, green);
+}
+
+#Anmeldeformular{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#Lehrerversion{
+    text-align: center;
+}
+
+#submit{
+    background-color: blueviolet;
+}
