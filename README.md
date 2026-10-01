@@ -23,4 +23,5 @@
 ##.oder was auch immer cool dazu waere - Es ist Open Source ;)
 
 #69.Arbeiten mit KI ist erlaubt! - ABER bitte erstmal das Projekt verstehen
+
 #0.Information Gattering ist der Wichtigste Schritt als Informatiker!!!
