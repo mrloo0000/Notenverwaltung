@@ -22,6 +22,10 @@
 ##.oder Technische Anforderungen wie Server, protokolle(http(s)...), 
 ##.oder was auch immer cool dazu waere - Es ist Open Source ;)
 
-#69.Arbeiten mit KI ist erlaubt! - ABER bitte erstmal das Projekt verstehen
+##!!!Bitte nicht Blind mit KI die Datenbank bearbeiten!!!
+
+##ABER Gerne an Der App die auf dem Rechner liegt oder der Webseite im Browser auf Handys.
+
+#69.Arbeiten mit KI ist ausserhalb der Datenbank erlaubt! - ABER bitte erstmal das Projekt verstehen
 
 #0.Information Gattering ist der Wichtigste Schritt als Informatiker!!!
