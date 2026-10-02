@@ -102,7 +102,7 @@ CREATE TABLE Klasse(
 CREATE TABLE Berechtigungen(
     berechtigungs_id INT AUTO_INCREMENT PRIMARY KEY,
 
-    user_id INT NOT NULL,           -- Administrator user_id = 1                                                              --
+    user_id INT NOT NULL,           -- Administrator user_id = 1   ABER falls der Admin weitere Rollen hat braucht er einen zweiten benutzer. --
     abteilungs_id INT DEFAULT NULL,     -- Administrator = null,                                                                  -- 
     klassen_id INT DEFAULT NULL,        -- Administrator = null, Abteilungsleiter = null,                                         --
     unterricht_id INT DEFAULT NULL,     -- Administrator = null, Abteilungsleiter = null, Klassenlehrer = null, Schueler = null   --
