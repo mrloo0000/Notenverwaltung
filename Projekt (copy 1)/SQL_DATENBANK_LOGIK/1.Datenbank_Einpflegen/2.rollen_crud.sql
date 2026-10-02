@@ -12,6 +12,7 @@ REVOKE ALL PRIVILEGES, GRANT OPTION FROM "schueler";
 GRANT EXECUTE ON PROCEDURE p_abteilung_anlegen TO "administrator";
 GRANT EXECUTE ON PROCEDURE p_abteilungsleiter_zuweisen TO "administrator";
 GRANT EXECUTE ON PROCEDURE p_abteilungsleiter_wechseln TO "administrator";
+GRANT EXECUTE ON PROCEDURE p_abteilung_deaktivieren TO "administrator";
 
 GRANT EXECUTE ON PROCEDURE ... TO "abteilungsleiter";
 
