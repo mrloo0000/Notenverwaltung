@@ -2,6 +2,8 @@
 
 #Wie am besten Damit arbeiten?
 
+##Der Ordner Java_Backend/NotenverwaltungFrontend enthaelt ein beispiel wie eine Session in Java erstellt werden kann und dabei mit der Datenbank kommuniziert.
+
 #0.1. SQL_DATENBANK_LOGIK oeffnen
 
 #1.Datenbank verstehen(insertscript, prozeduren, trigger)
