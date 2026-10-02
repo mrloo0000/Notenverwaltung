@@ -1,3 +1,4 @@
+0. Datenbank ueberarbeiten
 1. java Backend vollenden
 2. host und client socket fuer backend programmieren    #sockets wegen schulnetz https
 3. sql logik trigger und restliche procedures
