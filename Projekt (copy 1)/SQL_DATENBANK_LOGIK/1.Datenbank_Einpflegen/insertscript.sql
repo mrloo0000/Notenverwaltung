@@ -501,3 +501,14 @@ PROBLEM: datenbank intern waehre eine Privilege escalation vlt. moeglich
 WEIL der datenbankuser darf intern alle prozeduren ausfuehren
 ein programmierfehler in der Berechtigungsabfrage koennte ausgenutzt werden!!!
 */
+
+
+--==============
+/*-- Rollen --*/
+--==============
+
+CREATE ROLE "administrator";       -- oder Schulleiter
+CREATE ROLE "abteilungsleiter";
+CREATE ROLE "klassenlehrer";
+CREATE ROLE "fachlehrer";
+CREATE ROLE "schueler";
