@@ -14,7 +14,8 @@
 #2.Projekt als Zip downloaden.
 
 #3.Zip entpacken :) - sonst meckert der Grosse Entrupp mit uns.
-)eig. einfach im Browser bearbeiten.
+)
+Aber eig. kann man einfach im Browser bearbeiten lol.
 
 #4.Eigene Ideen miteinbauen 
 
