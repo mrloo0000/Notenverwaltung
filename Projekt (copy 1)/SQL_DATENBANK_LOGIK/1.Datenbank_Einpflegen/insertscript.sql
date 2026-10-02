@@ -166,8 +166,7 @@ CREATE TABLE Berechtigungen(
 -- SCHUELER
 -- ==========================
 
--- ============================================================================================== Schueler = Tabelle & Rolle 
-CREATE TABLE Schueler(
+CREATE TABLE Schueler(                                -- Schueler = Tabelle && != Rolle
     schueler_id INT AUTO_INCREMENT PRIMARY KEY,
 
     user_id INT NOT NULL,
