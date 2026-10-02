@@ -39,3 +39,5 @@
 #0.Information Gattering ist der Wichtigste Schritt als Informatiker!!!
 
 #im C frontend ist ein Java Projekt welches Zeigt wie man mit einer Session arbeitet.
+
+#unter /SQL_DATENBANK_LOGIK/*.txt findet man die Rechteverteilung / Dinge auf die man achten sollte / crud ideen / infos ueber das Interne Netzwerk vom BKT.(keine ip oder mac-adressen!!!)
