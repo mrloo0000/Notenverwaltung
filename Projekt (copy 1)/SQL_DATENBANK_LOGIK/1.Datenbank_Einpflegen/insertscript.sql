@@ -97,6 +97,8 @@ CREATE TABLE Klasse(
 
 */
 
+/* koennte alternativ komplett mit Rollen ersetzt werden. Funktioniert aber intern aehnlich */
+
 CREATE TABLE Berechtigungen(
     berechtigungs_id INT AUTO_INCREMENT PRIMARY KEY,
 
