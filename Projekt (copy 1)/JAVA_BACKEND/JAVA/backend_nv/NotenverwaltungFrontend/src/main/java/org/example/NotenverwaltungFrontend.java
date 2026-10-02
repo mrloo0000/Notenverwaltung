@@ -13,9 +13,9 @@ public class NotenverwaltungFrontend {
     // Aufgabe5: Session erstellen und cli fuer gewaehlte aufgabe aktualisieren
 
     // 3.1 auswahl der rolle fuer angestellte -> zwischenspeichern
-    // 3.2.1 abteilungsleiter -> abteilungauswahl
+    // 3.2.1 abteilungsleiter -> abteilungauswahl <-> klassenauswahl
     // 3.2.2 klassenlehrer    -> klassenauswahl                         -- abteilung ueber abteilungs_id
-    // 3.2.3 fachlehrer       -> klassenauswahl -> unterrichtauswahl    -- abteilung ueber abteilungs_id
+    // 3.2.3 fachlehrer       -> klasseauswahl -> unterrichtauswahl    -- abteilung ueber abteilungs_id
     // 3.2.4 schueler         -> unterrichtauswahl                      -- klassenid ueber unterricht, abteilung ueber klasse abteilungs_id
 
     // 4.0 session(userid, abteilungsid, klassenid, unterrichtid, schuelerid, rolle)
