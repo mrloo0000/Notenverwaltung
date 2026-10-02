@@ -1,3 +1,5 @@
+// its not really a frontend lol
+
 package org.example;
 
 import java.sql.*;
