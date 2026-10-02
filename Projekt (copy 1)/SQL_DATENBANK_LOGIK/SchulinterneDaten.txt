@@ -8,4 +8,6 @@ Moegliche Verfahren:
   Notenverwaltung in die Windows ISO laden und ueberall aufspielen.
   Per Update auf Die Virtuelle Maschiene geladen werden.
 
+Webseite koennte in https://bkt.Luedenscheid.de integriert werden.
+
 BTW: - Warscheinlich verfolgt das BKT die Resillience Theorie.
