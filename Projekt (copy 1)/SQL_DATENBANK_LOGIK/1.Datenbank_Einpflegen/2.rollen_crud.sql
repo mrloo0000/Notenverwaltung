@@ -9,21 +9,38 @@ REVOKE ALL PRIVILEGES, GRANT OPTION FROM "fachlehrer";
 REVOKE ALL PRIVILEGES, GRANT OPTION FROM "schueler";
 
 
+--=================================================
+/* Benutzer mit der Rolle Administrator duerfen: */
+--=================================================
 GRANT EXECUTE ON PROCEDURE p_abteilung_anlegen TO "administrator";
 GRANT EXECUTE ON PROCEDURE p_abteilungsleiter_zuweisen TO "administrator";
 GRANT EXECUTE ON PROCEDURE p_abteilungsleiter_wechseln TO "administrator";
 GRANT EXECUTE ON PROCEDURE p_abteilung_deaktivieren TO "administrator";
 
+--====================================================
+/* Benutzer mit der Rolle Abteilungsleiter duerfen: */
+--====================================================
 GRANT EXECUTE ON PROCEDURE p_klasse_anlegen TO "abteilungsleiter";
 GRANT EXECUTE ON PROCEDURE p_klassenlehrer_zuweisen TO "abteilungsleiter";
 GRANT EXECUTE ON PROCEDURE p_klasse_deaktivieren TO "abteilungsleiter";
 GRANT EXECUTE ON VIEW v_klassen_anzeigen TO "abteilungsleiter";
 GRANT EXECUTE ON VIEW v_schueler_einer_klasse_anzeigen TO "abteilungsleiter";
 
+GRANT EXECUTE ON PROCEDURE p_fach_anlegen TO "abteilungsleiter";
+
+--=================================================
+/* Benutzer mit der Rolle Klassenlehrer duerfen: */
+--=================================================
 GRANT EXECUTE ON PROCEDURE ... TO "klassenlehrer";
 
+--==============================================
+/* Benutzer mit der Rolle Fachlehrer duerfen: */
+--==============================================
 GRANT EXECUTE ON PROCEDURE ... TO "fachlehrer";
 
+--============================================
+/* Benutzer mit der Rolle Schueler duerfen: */
+--============================================
 GRANT EXECUTE ON PROCEDURE ... TO "schueler";
 
 
