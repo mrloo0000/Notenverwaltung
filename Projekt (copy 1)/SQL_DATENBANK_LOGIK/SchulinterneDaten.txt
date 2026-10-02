@@ -7,3 +7,5 @@ jeder Client kommuniziert mit min. 3VLANS welche port 80 und 443 offen haben.
 Moegliche Verfahren:
   Notenverwaltung in die Windows ISO laden und ueberall aufspielen.
   Per Update auf Die Virtuelle Maschiene geladen werden.
+
+BTW: - Warscheinlich verfolgt das BKT die Resillience Theorie.
