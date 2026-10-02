@@ -1,3 +1,5 @@
+Schueler = Tabelle und Rolle wie kriegt man den schueler da raus ???
+
 RACE CONDITIONS moeglich                                  // FOR UPDATE NUTZEN
 REVERSE ENGINERING DES JAVA SCRIPTS GIBT SENSIBLE INFOS   // JSON ueber JAVA Frontend an DBConnection Flask Backend senden / Aufgaben trennen
 SQL INJECTIONS vermeiden bei preparedstatements           // callable statements mit Parametern !keine zusammengesetzten Strings! -> second order sqli
