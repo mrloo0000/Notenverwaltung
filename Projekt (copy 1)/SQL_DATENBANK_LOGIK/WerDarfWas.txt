@@ -1,4 +1,4 @@
-ADMINISTRATOR:
+ADMINISTRATOR:                //oder Schulleiter
     Abteilungen anlegen
     Abteilungsleiter zuweisen
     Abteilungsleiter wechseln
