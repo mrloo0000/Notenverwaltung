@@ -496,7 +496,7 @@ DROP USER IF EXISTS 'java'@'localhost';
 CREATE USER 'java'@'localhost' IDENTIFIED BY 'ultrageheim';
 
 /*
-berechtigungen auf prozeduren begraenzen
+Hier werden berechtigungen auf prozeduren begraenzen und nicht auf Datenbank rollen!!!
 PROBLEM: datenbank intern waehre eine Privilege escalation vlt. moeglich
 WEIL der datenbankuser darf intern alle prozeduren ausfuehren
 ein programmierfehler in der Berechtigungsabfrage koennte ausgenutzt werden!!!
