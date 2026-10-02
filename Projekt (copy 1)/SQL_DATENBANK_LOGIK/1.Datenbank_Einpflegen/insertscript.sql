@@ -494,3 +494,10 @@ CREATE ROLE `Schueler`;              -- alternativ remote_User  --
 
 DROP USER IF EXISTS 'java'@'localhost';
 CREATE USER 'java'@'localhost' IDENTIFIED BY 'ultrageheim';
+
+/*
+berechtigungen auf prozeduren begraenzen
+PROBLEM: datenbank intern waehre eine Privilege escalation vlt. moeglich
+WEIL der datenbankuser darf intern alle prozeduren ausfuehren
+ein programmierfehler in der Berechtigungsabfrage koennte ausgenutzt werden!!!
+*/
