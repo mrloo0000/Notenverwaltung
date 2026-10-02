@@ -85,7 +85,7 @@ CREATE TABLE Klasse(
 -- BERECHTIGUNGEN
 -- ==========================
 
-/*BEISPIEL MATRIX
+/*BEISPIEL 
 
 | user_id | rolle            | abteilung | klasse | unterricht | schueler |
 | ------: | ---------------- | --------: | -----: | ---------: | -------: |
