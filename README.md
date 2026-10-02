@@ -13,7 +13,7 @@
 (
 #2.Projekt als Zip downloaden.
 
-#3.Zip entpacken :) - sonst meckert der Grosser Entrupp ueber uns.
+#3.Zip entpacken :) - sonst meckert der Grosse Entrupp mit uns.
 )eig. einfach im Browser bearbeiten.
 
 #4.Eigene Ideen miteinbauen 
