@@ -1,1 +1,8 @@
+Die Schule hat einen Server
+-> sendet Daten ueber Http(port 80)
+-> port 443 ist ebenfalls offen. TLS laeft hier und Verschluesselt den Http Traffic.
+->Virtuelles Windows wird auf unsere Clients gespiegelt.
 
+Moegliche Verfahren:
+  Notenverwaltung in die Windows ISO laden und ueberall aufspielen.
+  Per Update auf Die Virtuelle Maschiene geladen werden.
