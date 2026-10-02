@@ -9,9 +9,9 @@ REVOKE ALL PRIVILEGES, GRANT OPTION FROM "fachlehrer";
 REVOKE ALL PRIVILEGES, GRANT OPTION FROM "schueler";
 
 
-GRANT EXECUTE ON PROCEDURE abteilung_anlegen TO "administrator";
-GRANT EXECUTE ON PROCEDURE abteilungsleiter_zuweisen TO "administrator";
-GRANT EXECUTE ON PROCEDURE abteilungsleiter_wechseln TO "administrator";
+GRANT EXECUTE ON PROCEDURE p_abteilung_anlegen TO "administrator";
+GRANT EXECUTE ON PROCEDURE p_abteilungsleiter_zuweisen TO "administrator";
+GRANT EXECUTE ON PROCEDURE p_abteilungsleiter_wechseln TO "administrator";
 
 GRANT EXECUTE ON PROCEDURE ... TO "abteilungsleiter";
 
