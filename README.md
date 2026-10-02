@@ -2,6 +2,8 @@
 
 #Wie am besten Damit arbeiten?
 
+#0.1. SQL_DATENBANK_LOGIK oeffnen
+
 #1.Datenbank verstehen(insertscript, prozeduren, trigger)
 
 ##.In diesem Projekt habe ich alles in Prozeduren gepackt damit unser Backend(Java oder C++) mit Callable Statements arbeiten kann.
