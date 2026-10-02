@@ -1,1 +1,23 @@
+Rollen anlegen
+-> Schulleiter(Administrator)
+-> Abteilungsleiter
+-> Klassenlehrer
+-> Fachlehrer
+-> Schueler
+
+Rollen berechtigungen geben/entziehen.
+
+Datenbank user basierend auf Userid(durch Username, Password) Rolle zuweisen.
+
+lokalen Datenbank Nutzer anlegen.
+
+
+Login -> user... innerjoin mit rolle(userid) -> Berechtigungen(Siehe Berechtigungslogik) -> AUSWAHL 
+-> Berechtigungen pruefen Benutzer(userid) inner join Rolle(userid)
+
+??? Berechtigungen als Tabelle(siehe insertscript) mit Rollen auswechseln?
+-Sinvoll JA
+ABER
+-Noetig?
+
 
