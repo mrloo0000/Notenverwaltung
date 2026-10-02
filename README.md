@@ -6,7 +6,7 @@
 
 #0.1. SQL_DATENBANK_LOGIK oeffnen
 
-#1.Datenbank verstehen(insertscript, prozeduren, trigger)
+#1.Datenbank verstehen(insertscript, crud, prozeduren, trigger, interne logik gerne hinterfragen)
 
 ##.In diesem Projekt habe ich alles in Prozeduren gepackt damit unser Backend(Java oder C++) mit Callable Statements arbeiten kann.
 
