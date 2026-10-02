@@ -512,4 +512,3 @@ CREATE ROLE "administrator";       -- oder Schulleiter
 CREATE ROLE "abteilungsleiter";
 CREATE ROLE "klassenlehrer";
 CREATE ROLE "fachlehrer";
-CREATE ROLE "azubi";
