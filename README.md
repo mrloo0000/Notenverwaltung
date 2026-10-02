@@ -29,3 +29,5 @@
 #69.Arbeiten mit KI ist ausserhalb der Datenbank erlaubt! - ABER bitte erstmal das Projekt verstehen
 
 #0.Information Gattering ist der Wichtigste Schritt als Informatiker!!!
+
+#im C frontend ist ein Java Projekt welches Zeigt wie man mit einer Session arbeitet.
