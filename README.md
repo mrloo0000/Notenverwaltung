@@ -5,6 +5,7 @@
 #1.Datenbank verstehen(insertscript, prozeduren, trigger)
 
 ##.In diesem Projekt habe ich alles in Prozeduren gepackt damit unser Backend(Java oder C++) mit Callable Statements arbeiten kann.
+
 ##.trigger dienen zur Protokolierung und daten sicherung.
 
 #2.Projekt als Zip downloaden.
@@ -14,12 +15,15 @@
 #4.Eigene Ideen miteinbauen 
 
 ##.oder ein Frontend bauen 
+
 ##.oder die Webseite verschoenern 
 
 ##.oder ein PHP Backend bauen 
+
 ##.oder Ein Java oder C++ Socket bauen(als Backend und zur Kommunikation zur Datenbank). Siehe Software von Herr Digga.
 
 ##.oder Technische Anforderungen wie Server, protokolle(http(s)...), 
+
 ##.oder was auch immer cool dazu waere - Es ist Open Source ;)
 
 ##!!!Bitte nicht Blind mit KI die Datenbank bearbeiten!!!
