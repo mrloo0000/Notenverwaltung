@@ -32,6 +32,10 @@ GRANT EXECUTE ON VIEW v_faecher_anzeigen TO "abteilungsleiter";
 GRANT EXECUTE ON PROCEDURE p_fach_reaktivieren TO "abteilungsleiter";
 
 GRANT EXECUTE ON PROCEDURE p_unterricht_anlegen TO "abteilungsleiter";
+GRANT EXECUTE ON PROCEDURE p_fachlehrer_zuweisen TO "abteilungsleiter";
+GRANT EXECUTE ON PROCEDURE p_unterricht_deaktivieren TO "abteilungsleiter";
+...
+
 
 --=================================================
 /* Benutzer mit der Rolle Klassenlehrer duerfen: */
