@@ -12,5 +12,5 @@ Webseite koennte in https://bkt.Luedenscheid.de integriert werden.
 
 BTW: - Warscheinlich verfolgt das BKT die Resillience Theorie.
 -> Software laufen/verfuegbarkeit 
--> auftrennung SERVER(Datenbank) <udp oder tcp(jenachdem ob gleicher server oder !=)- <prep. stmts ]Backend Hostsocket
+-> auftrennung SERVER(Datenbank) <udp oder tcp(jenachdem ob gleicher server oder !=)- <prep. stmts ]Backend-Hostsocket
 <http-tls> ClientSocket <-> Frontend
