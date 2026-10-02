@@ -14,7 +14,11 @@ GRANT EXECUTE ON PROCEDURE p_abteilungsleiter_zuweisen TO "administrator";
 GRANT EXECUTE ON PROCEDURE p_abteilungsleiter_wechseln TO "administrator";
 GRANT EXECUTE ON PROCEDURE p_abteilung_deaktivieren TO "administrator";
 
-GRANT EXECUTE ON PROCEDURE ... TO "abteilungsleiter";
+GRANT EXECUTE ON PROCEDURE p_klasse_anlegen TO "abteilungsleiter";
+GRANT EXECUTE ON PROCEDURE p_klassenlehrer_zuweisen TO "abteilungsleiter";
+GRANT EXECUTE ON PROCEDURE p_klasse_deaktivieren TO "abteilungsleiter";
+GRANT EXECUTE ON VIEW v_klassen_anzeigen TO "abteilungsleiter";
+GRANT EXECUTE ON VIEW v_schueler_einer_klasse_anzeigen TO "abteilungsleiter";
 
 GRANT EXECUTE ON PROCEDURE ... TO "klassenlehrer";
 
