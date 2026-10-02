@@ -10,9 +10,11 @@
 
 ##.trigger dienen zur Protokolierung und daten sicherung.
 
+(
 #2.Projekt als Zip downloaden.
 
 #3.Zip entpacken :) - sonst meckert der Grosser Entrupp ueber uns.
+)eig. einfach im Browser bearbeiten.
 
 #4.Eigene Ideen miteinbauen 
 
