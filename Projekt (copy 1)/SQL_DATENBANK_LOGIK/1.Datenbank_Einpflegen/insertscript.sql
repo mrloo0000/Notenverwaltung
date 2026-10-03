@@ -12,14 +12,13 @@ DROP TABLE IF EXISTS Zeugnisnote;
 DROP TABLE IF EXISTS Leistungen;
 DROP TABLE IF EXISTS Unterricht;
 DROP TABLE IF EXISTS Fach;
-DROP TABLE IF EXISTS Schueler;
 DROP TABLE IF EXISTS Berechtigungen;
 DROP TABLE IF EXISTS Klasse;
 DROP TABLE IF EXISTS Abteilung;
 DROP TABLE IF EXISTS Benutzer;
 DROP TABLE IF EXISTS moduleHistory;
 DROP TABLE IF EXISTS moduleProtokolierung;
-DROP TABLE IF EXISTS moduleSicherheit
+DROP TABLE IF EXISTS moduleSicherheit;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -31,8 +30,17 @@ SET FOREIGN_KEY_CHECKS = 1;
 CREATE TABLE Benutzer(
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
+    nachname VARCHAR(100) NOT NULL,
+    vorname VARCHAR(100) NOT NULL,
     passwort VARCHAR(255) NOT NULL,
+    klassenid INT,
     aktiv BOOLEAN DEFAULT TRUE
+
+    CONSTRAINT fk_benutzer_klasse
+        FOREIGN KEY (klassen_id)
+        REFERENCES Klasse(klassen_id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
 
@@ -73,7 +81,7 @@ CREATE TABLE Klasse(
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
 
-    CONSTRAINT fk_klasse_lehrer
+    CONSTRAINT fk_klasse_benutzer
         FOREIGN KEY (klassenlehrer_id)
         REFERENCES Benutzer(user_id)
         ON DELETE SET NULL
@@ -85,7 +93,7 @@ CREATE TABLE Klasse(
 -- BERECHTIGUNGEN
 -- ==========================
 
-/*BEISPIEL 
+/*BEISPIEL MATRIX
 
 | user_id | rolle            | abteilung | klasse | unterricht | schueler |
 | ------: | ---------------- | --------: | -----: | ---------: | -------: |
@@ -97,54 +105,14 @@ CREATE TABLE Klasse(
 
 */
 
-/* koennte alternativ komplett mit Rollen ersetzt werden. Funktioniert aber intern aehnlich */
-
 CREATE TABLE Berechtigungen(
     berechtigungs_id INT AUTO_INCREMENT PRIMARY KEY,
 
-    user_id INT NOT NULL,           -- Administrator user_id = 1   ABER falls der Admin weitere Rollen hat braucht er einen zweiten benutzer. --
+    user_id INT NOT NULL,           -- Administrator user_id = 1                                                              --
     abteilungs_id INT DEFAULT NULL,     -- Administrator = null,                                                                  -- 
     klassen_id INT DEFAULT NULL,        -- Administrator = null, Abteilungsleiter = null,                                         --
     unterricht_id INT DEFAULT NULL,     -- Administrator = null, Abteilungsleiter = null, Klassenlehrer = null, Schueler = null   --
     schueler_id INT DEFAULT NULL,       -- Administrator = null, Abteilungsleiter = null, Klassenlehrer = null, Fachlehrer = null --
-    rolle ENUM(
-    'Administrator',
-    'Abteilungsleiter',
-    'Klassenlehrer',
-    'Fachlehrer',
-    'Schueler'
-    ) NOT NULL,
-
-    CONSTRAINT chk_berechtigung_rolle CHECK(
-    (rolle='Administrator'
-        AND abteilungs_id IS NULL
-        AND klassen_id IS NULL
-        AND unterricht_id IS NULL
-        AND schueler_id IS NULL)
-    OR
-    (rolle='Abteilungsleiter'
-        AND abteilungs_id IS NOT NULL
-        AND klassen_id IS NULL
-        AND unterricht_id IS NULL
-        AND schueler_id IS NULL)
-    OR
-    (rolle='Klassenlehrer'
-        AND klassen_id IS NOT NULL
-        AND abteilungs_id IS NOT NULL
-        AND unterricht_id IS NULL
-        AND schueler_id IS NULL)
-    OR
-    (rolle='Fachlehrer'
-        AND unterricht_id IS NOT NULL
-        AND klassen_id IS NOT NULL
-        AND abteilungs_id IS NOT NULL
-        AND schueler_id IS NULL)
-    OR
-    (rolle='Schueler'
-        AND schueler_id IS NOT NULL
-        AND klassen_id IS NOT NULL
-        AND abteilungs_id IS NOT NULL
-        AND unterricht_id IS NULL)),
 
     CONSTRAINT uq_user_rolle UNIQUE(user_id, rolle, abteilungs_id, klassen_id, unterricht_id, schueler_id),
 
@@ -157,35 +125,6 @@ CREATE TABLE Berechtigungen(
     CONSTRAINT fk_berechtigung_abteilung
         FOREIGN KEY (abteilungs_id)
         REFERENCES Abteilung(abteilungs_id)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
-
--- ==========================
--- SCHUELER
--- ==========================
-
-CREATE TABLE Schueler(                                -- Schueler = Tabelle && != Rolle
-    schueler_id INT AUTO_INCREMENT PRIMARY KEY,
-
-    user_id INT NOT NULL,
-    klassen_id INT DEFAULT NULL,
-
-    vorname VARCHAR(100) NOT NULL,
-    nachname VARCHAR(100) NOT NULL,
-
-    CONSTRAINT uq_schueler_user UNIQUE(user_id),
-
-    CONSTRAINT fk_schueler_user
-        FOREIGN KEY (user_id)
-        REFERENCES Benutzer(user_id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-
-    CONSTRAINT fk_schueler_klasse
-        FOREIGN KEY (klassen_id)
-        REFERENCES Klasse(klassen_id)
         ON DELETE SET NULL
         ON UPDATE CASCADE
 ) ENGINE=InnoDB;
@@ -244,7 +183,7 @@ CREATE TABLE Unterricht(
 ) ENGINE=InnoDB;
 
 
--- restlichen FK ergaenzungen werden
+-- restlichen FK ergaenzungen
 
 ALTER TABLE Berechtigungen
 ADD CONSTRAINT fk_berechtigung_klasse
@@ -259,9 +198,9 @@ REFERENCES Unterricht(unterricht_id)
 ON DELETE SET NULL
 ON UPDATE CASCADE,
 
-ADD CONSTRAINT fk_berechtigung_schueler
+ADD CONSTRAINT fk_berechtigung_benutzer
 FOREIGN KEY (schueler_id)
-REFERENCES Schueler(schueler_id)
+REFERENCES Benutzer(user_id)
 ON DELETE SET NULL
 ON UPDATE CASCADE;
 
@@ -296,7 +235,7 @@ CREATE TABLE Leistungen(
 
     CONSTRAINT fk_leistung_schueler
         FOREIGN KEY (schueler_id)
-        REFERENCES Schueler(schueler_id)
+        REFERENCES Benutzer(user_id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
 ) ENGINE=InnoDB;
@@ -494,21 +433,3 @@ CREATE ROLE `Schueler`;              -- alternativ remote_User  --
 
 DROP USER IF EXISTS 'java'@'localhost';
 CREATE USER 'java'@'localhost' IDENTIFIED BY 'ultrageheim';
-
-/*
-Hier werden berechtigungen auf prozeduren begraenzen und nicht auf Datenbank rollen!!!
-PROBLEM: datenbank intern waehre eine Privilege escalation vlt. moeglich
-WEIL der datenbankuser darf intern alle prozeduren ausfuehren
-ein programmierfehler in der Berechtigungsabfrage koennte ausgenutzt werden!!!
-*/
-
-
---==============
-/*-- Rollen --*/
---==============
-
-CREATE ROLE "administrator";       -- oder Schulleiter
-CREATE ROLE "abteilungsleiter";
-CREATE ROLE "klassenlehrer";
-CREATE ROLE "fachlehrer";
-CREATE ROLE "besucher";        -- zb. Schueler aber auch jede default anfrage
