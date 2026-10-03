@@ -1,0 +1,2 @@
+-- direkt nach erstellung einer leistung soll die leistung nochmal geaendert werden
+-- innerhalb eines quartals sollen leistungen nachtraeglich geaendert werden koennen

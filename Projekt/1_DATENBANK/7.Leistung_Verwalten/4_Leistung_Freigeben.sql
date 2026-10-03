@@ -1,0 +1,3 @@
+-- nach abschluss eines quartals muessen alle leistungen freigegeben werden um die quartalsnote zu berechnen.
+-- bevor die leistungen freigegeben werden muessen diese zusammen mit den schuelern besprochen werden
+-- nach der freigabe sind keine aenderungen mehr moeglich.
