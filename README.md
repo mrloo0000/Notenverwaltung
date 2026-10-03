@@ -28,6 +28,8 @@
 
 ##.oder ein Frontend bauen 
 
+##.oder eine passwort hash funktion in java,c oder c++ schreiben und die password hashs statt das klartext psw in der datenbank speichern.
+
 ##.oder die Webseite verschoenern 
 
 ##.oder ein PHP Backend bauen 
