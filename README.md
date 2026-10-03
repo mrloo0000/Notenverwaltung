@@ -3,7 +3,8 @@
 <h3>Wie am besten damit arbeiten?</h3>
 <p>les dir am besten zuerst das insert script durch und versuch die Datenbank zu verstehen.</p>
 <p>danach kannst du die Prozeduren anpassen.</p>
-<p><b>./Datenbank/1.Datenbank_Einpflegen/insertscript</b></p>
+<p><b>./Datenbank/1.Datenbank_Einpflegen/insertscript</b> -- Grundgeruest und berechtigungen</p>
+<p><b>./Datenbank/1.Datenbank_Einpflegen/crud</b> -- rechteverwaltung fuer Create / Read / Update / Delete Ops an der Datenbank</p>
 <br>
 <p>Prozeduren steuern die ablauefe, trigger protokolieren, views zeigen Datensaetze</p>
 <hr>
