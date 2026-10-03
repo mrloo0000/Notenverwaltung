@@ -21,4 +21,8 @@
 <p>---> Secreteriat Frontend kommuniziert mit Sec. Socket</p>
 
 
-<
+<p><b>Aktuell in bearbeitung:</b></p>
+<p>-Datenbank logik(prozeduren, trigger, views)  - Online</p>
+<p>-Sockets  - Offline</p>
+<p>-Frontend  - Offline</p>
+<p>-Webinterface  - Offline</p>
