@@ -1,7 +1,8 @@
 # Notenverwaltung
 
-<p>Wie am besten damit arbeiten?</p>
-
+<h3>Wie am besten damit arbeiten?</h3>
+<p>les dir am besten zuerst das insert script durch und versuch die Datenbank zu verstehen.</p>
+<p>danach kannst du die Prozeduren anpassen.</p>
 <p><b>./Datenbank/Datenbank_einpflegen/insertscript</b></p>
 <br>
 <p>Prozeduren steuern die ablauefe, trigger protokolieren, views zeigen Datensaetze</p>
@@ -18,3 +19,6 @@
 <p>---> Schueler Frontend kommuniziert mit Schueler Socket</p>
 <p>---> Lehrer Frontend kommuniziert mit Lehrer Socket</p>
 <p>---> Secreteriat Frontend kommuniziert mit Sec. Socket</p>
+
+
+<
