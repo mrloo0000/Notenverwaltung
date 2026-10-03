@@ -1,0 +1,73 @@
+Schueler = Tabelle und Rolle wie kriegt man den schueler da raus ???
+-Ansatz: Rolle Schueler entfernen.
+Schuelerlogin -> Stark beschraenkte rolle.
+
+RACE CONDITIONS moeglich                                  // FOR UPDATE NUTZEN
+REVERSE ENGINERING DES JAVA SCRIPTS GIBT SENSIBLE INFOS   // JSON ueber JAVA Frontend an DBConnection Flask Backend senden / Aufgaben trennen
+SQL INJECTIONS vermeiden bei preparedstatements           // callable statements mit Parametern !keine zusammengesetzten Strings! -> second order sqli
+Passwort wird im klartext gespeichert                     // hashen
+Datenbankveraenderungen muessen ueberwacht und protokolliert werden // Trigger
+
+DEAKTIVIERTE Faecher muessen in neuen Unterrichten geprueft werden
+DEAKTIVIERTE Klassen muessen in neuen Unterrichten geprueft werden
+DEAKTIVIERTE Abteilungen muessen in neuen klassen geprueft werden
+DEAKTIVIERTE Nutzer duerfen niergend eingefuegt werden bis sie REAKTIVIERT werden 
+
+
+trigger muessen ueberddacht werden
+Anwendungsfaelle Trigger:
+
+1.klassen
+
+
+x.1.Protokollierung / Audit: Änderungen(x.x.n) automatisch in eine Historientabelle schreiben.
+    Beispiel: „Wer hat wann den Preis von Produkt X geändert?“
+
+2.Schutz / Integritätsregeln: Unerlaubte oder inkonsistente Änderungen verhindern.
+    Beispiel: Ein Lagerbestand darf nicht negativ werden.
+
+3.Automatische Folgereaktionen: Eine Änderung an einer Tabelle löst Änderungen in anderen Tabellen aus.
+    Beispiel: Wird eine Bestellung angelegt, wird automatisch der Bestand reduziert.
+
+x.Historisierung: Den alten Zustand eines Datensatzes speichern.
+    Beispiel: Bei einer Änderung der Adresse wird die alte Adresse mit Zeitstempel archiviert.
+
+
+trigger insert on klasse
+1.1.1_Klasse_anlegen -> neues element in protokololierung ( |operationsid |bezeichner |datenbank operation         |datum    | )
+                                                          ( |bsp.1        |ita41      |klasse  angelegt            |12.12.24 | )
+
+trigger update(klassenlehrer) on klasse     |Default NULL -> herr...
+1.1.2_klassenlehrer_anlegen  -> neues element in protokolierung (  |2            |ita41     |neuer klassenlehrer |14.12.25 |)
+                                
+
+trigger userid != abtelungsleiter on klasse oder procedure
+1.2.1_operationen_auf_klasse_user!=Abteilungsleiter -> verweigern und protokolieren in tabelle: sicherheit: 
+                                                         (  |alert_id     |userid??? |alert und beschreibung                       |datum   |)
+                                                         (  |1            | 2643     |verstoss gegen Abteilungsleiter_Berechtigung |12.9.23 |)
+
+
+1.3.1_Anderung_Auf_Klassenstatus -> 
+2.1.1_Abeilungsleiter_anlegen -> neues element in protokololierung ( |bsp.4    |Abteilungsleiter etechnik = loewen |abteilungsleiter angelegt |12.12.24 | )
+
+2.1.1_Abteilungsleiter_aendern ->
+
+
+
+
+CREATE TRIGGER <triggername>
+    BEFORE|AFTER
+    INSERT|DELETE|UPDATE
+    ON <tabelle>
+        FOR EACH ROW|STATEMENT
+            BEGIN
+                
+            END;
+
+AFTER  Insert: ON Klasse -> neues element in  protokol
+BEFORE Insert: ON Klasse -> wen berechtigung(userid) != abteilungsleiter_id -> abbruch und neues element in sicherheit (erweiterung: alert an admin und systeminterne autoritaet -> KRITISCHER BERECHTIGUNGSFEHLER(Manipulierung oder software fehler!!!))
+BEFORE DELETE: ON KLASSE -> neues element in history
+BEFORE Update: ON Klasse -> wen berechtigung(userid) != abteilungsleiter_id -> abbruch und neues element in sicherheit (erweiterung: alert an admin und systeminterne autoritaet -> KRITISCHER BERECHTIGUNGSFEHLER(Manipulierung oder software fehler!!!))
+AFTER  Update: ON Klasse -> neues element in protokol
+
+AFTER  Insert: ON Abteilung ->

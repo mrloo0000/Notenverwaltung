@@ -1,0 +1,16 @@
+Die Schule hat einen Server
+jeder Client kommuniziert mit min. 3VLANS welche port 80 und 443 offen haben.
+-> sendet Daten ueber Http(port 80)
+-> port 443 ist ebenfalls offen. TLS laeft hier und Verschluesselt den Http Traffic.
+->Virtuelles Windows wird auf unsere Clients gespiegelt.
+
+Moegliche Verfahren:
+  Notenverwaltung in die Windows ISO laden und ueberall aufspielen.
+  Per Update auf Die Virtuelle Maschiene geladen werden.
+
+Webseite koennte in https://bkt.Luedenscheid.de integriert werden.
+
+BTW: - Warscheinlich verfolgt das BKT die Resillience Theorie.
+-> Software laufen/verfuegbarkeit 
+-> auftrennung SERVER(Datenbank) <udp oder tcp(jenachdem ob gleicher server oder !=)- <prep. stmts ]Backend-Hostsocket
+<http-tls> ClientSocket <-> Frontend
