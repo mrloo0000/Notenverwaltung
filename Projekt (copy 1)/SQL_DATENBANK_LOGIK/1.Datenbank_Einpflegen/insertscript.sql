@@ -33,7 +33,7 @@ CREATE TABLE Benutzer(
     nachname VARCHAR(100) NOT NULL,
     vorname VARCHAR(100) NOT NULL,
     passwort VARCHAR(255) NOT NULL,
-    aktiv BOOLEAN DEFAULT TRUE
+    aktiv BOOLEAN DEFAULT TRUE,
 
 -- ==========================
 -- ABTEILUNG
@@ -58,6 +58,7 @@ CREATE TABLE Abteilung(
 -- ==========================
 
 CREATE TABLE Klasse(
+    user_id INT NOT NULL,
     klassen_id INT AUTO_INCREMENT PRIMARY KEY,
     abteilungs_id INT NOT NULL,
     klassenlehrer_id INT DEFAULT NULL,
@@ -66,13 +67,19 @@ CREATE TABLE Klasse(
 
     CONSTRAINT uq_klasse UNIQUE (abteilungs_id, klassenname),
 
+    CONSTRAINT fk_klasse_benutzer
+        FOREIGN KEY(user_id)
+        REFERENCES Benutzer(user_id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+
     CONSTRAINT fk_klasse_abteilung
         FOREIGN KEY (abteilungs_id)
         REFERENCES Abteilung(abteilungs_id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
 
-    CONSTRAINT fk_klasse_benutzer
+    CONSTRAINT fk_klasse_lehrer
         FOREIGN KEY (klassenlehrer_id)
         REFERENCES Benutzer(user_id)
         ON DELETE SET NULL
