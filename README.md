@@ -6,25 +6,31 @@
 <p><b>./Datenbank/Datenbank_einpflegen/insertscript</b></p>
 <br>
 <p>Prozeduren steuern die ablauefe, trigger protokolieren, views zeigen Datensaetze</p>
+<hr>
 <br>
 <h3><b>Segmentierung des gesammtprojektes:</b></h3>
 <p>Datenbank -kommuniziert mit-- Server Socket -> daten ins netzwerk</p>
 <p>---> Schueler Pc's haben einen eigenen Socket</p>
 <p>---> Lehrer Pc's haben einen eigenen Socket</p>
 <p>---> Das Secreteriat hat einen eigenen Socket</p>
-
-
+<hr>
+<br>
 <h3><b>Frontend:</b></h3>
 <p>---> Schueler Frontend kommuniziert mit Schueler Socket</p>
 <p>---> Lehrer Frontend kommuniziert mit Lehrer Socket</p>
 <p>---> Secreteriat Frontend kommuniziert mit Sec. Socket</p>
-
+<hr>
+<br>
 <h3><b>Prototypen:</b></h3>
 <p>-Java Backend mit Session konstruktor</p>
-
+<hr>
+<br>
 
 <h3><b>Aktuell in bearbeitung:</b></h3>
 <p>-Datenbank logik(prozeduren, trigger, views)  - Online</p>
 <p>-Sockets  - Offline</p>
 <p>-Frontend  - Offline</p>
 <p>-Webinterface  - Offline</p>
+<hr>
+<br>
+<h2>Das Projekt ist Opensource - Github projekte sind auch gut fuer die Jobsuche ;)</h2>
