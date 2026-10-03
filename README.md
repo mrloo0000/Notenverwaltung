@@ -4,6 +4,8 @@
 
 ##Der Ordner Java_Backend/NotenverwaltungFrontend enthaelt ein beispiel wie eine Session in Java erstellt werden kann und dabei mit der Datenbank kommuniziert.
 
+##Die Datenbank wurde ueberarbeitet. Der Schueler als Tabelle existiert nicht mehr. es kann sein das Prozeduren der andere logik noch den Schueler enthalten.
+
 #0.1. SQL_DATENBANK_LOGIK oeffnen
 
 #1.Datenbank verstehen(insertscript, crud, prozeduren, trigger, interne logik gerne hinterfragen)
