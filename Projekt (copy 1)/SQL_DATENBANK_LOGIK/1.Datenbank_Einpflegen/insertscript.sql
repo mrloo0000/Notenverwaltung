@@ -58,9 +58,9 @@ CREATE TABLE Abteilung(
 -- ==========================
 
 CREATE TABLE Klasse(
-    user_id INT NOT NULL,
-    klassen_id INT AUTO_INCREMENT PRIMARY KEY,
+    klassen_id INT AUTO_INCREMENT PRIMARY KEY
     abteilungs_id INT NOT NULL,
+    schueler_id INT DEFAULT NULL,
     klassenlehrer_id INT DEFAULT NULL,
     klassenname VARCHAR(20) NOT NULL,
     aktiv BOOLEAN DEFAULT TRUE,
@@ -68,7 +68,7 @@ CREATE TABLE Klasse(
     CONSTRAINT uq_klasse UNIQUE (abteilungs_id, klassenname),
 
     CONSTRAINT fk_klasse_benutzer
-        FOREIGN KEY(user_id)
+        FOREIGN KEY(schueler_id)
         REFERENCES Benutzer(user_id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
