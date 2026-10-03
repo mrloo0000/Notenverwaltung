@@ -406,21 +406,11 @@ CREATE TABLE moduleSicherheit(
 /**********/
 -- ROLLEN--
 /**********/
-
-/*  ERSTMAL UEBERFLUESSIG WICHTIG FUER SPAETERE INFRASTRUKTUR
-
-DROP ROLE IF EXISTS `Administrator`;
-DROP ROLE IF EXISTS `Angestellter`;  -- alternativ localer_User --
-DROP ROLE IF EXISTS `Schueler`;      -- alternativ remote_User  --
-
-CREATE ROLE `Administrator`;
-CREATE ROLE `Angestellter`;          -- alternativ localer_User --
-CREATE ROLE `Schueler`;              -- alternativ remote_User  --
-*/
-
-/**************/
--- JAVA USER --
-/**************/
+CREATE ROLE "Administrator";
+CREATE ROLE "Abteilungsleiter";
+CREATE ROLE "Klassenlehrer";
+CREATE ROLE "Fachlehrer";
+CREATE ROLE "Schueler";
 
 DROP USER IF EXISTS 'java'@'localhost';
 CREATE USER 'java'@'localhost' IDENTIFIED BY 'ultrageheim';
