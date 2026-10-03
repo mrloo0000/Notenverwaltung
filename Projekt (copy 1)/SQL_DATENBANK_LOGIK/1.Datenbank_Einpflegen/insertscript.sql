@@ -389,7 +389,7 @@ CREATE TABLE Zeugnisnote(
 ) ENGINE=InnoDB;
 
 
-/* Module = Triggergesteuerte protokolierung, datenbestand und autoritaetsschutz */
+/* Module = Tabellen fuer Triggergesteuerte protokolierung, datenbestand und autoritaetsschutz */
 /*
 DROP TABLE IF EXISTS moduleHistory;
 DROP TABLE IF EXISTS moduleProtokolierung;
