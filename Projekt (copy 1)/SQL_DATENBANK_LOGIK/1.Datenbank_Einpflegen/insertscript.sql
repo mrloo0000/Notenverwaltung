@@ -33,16 +33,7 @@ CREATE TABLE Benutzer(
     nachname VARCHAR(100) NOT NULL,
     vorname VARCHAR(100) NOT NULL,
     passwort VARCHAR(255) NOT NULL,
-    klassenid INT,
     aktiv BOOLEAN DEFAULT TRUE
-
-    CONSTRAINT fk_benutzer_klasse
-        FOREIGN KEY (klassen_id)
-        REFERENCES Klasse(klassen_id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
-) ENGINE=InnoDB;
-
 
 -- ==========================
 -- ABTEILUNG
