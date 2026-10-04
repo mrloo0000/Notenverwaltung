@@ -20,7 +20,7 @@
         v
     [Client-sockets] -Schueler / -Lehrer / -Secreteriat&Abteilungsleiter
         ^
-        |__DATAS UDP von/an(ip a)
+        |__DATAS UDP von/an (ip a)
         v
     [Frontend-socket](ip a:xxx.xxx.xxx.xxx/xx)
         ^
