@@ -411,14 +411,19 @@ CREATE TABLE moduleSicherheit(
 ) ENGINE=InnoDB;
 */
 
-/**********/
--- ROLLEN--
-/**********/
+--==========
+/* ROLLEN */
+--==========
 CREATE ROLE "Administrator";
 CREATE ROLE "Abteilungsleiter";
 CREATE ROLE "Klassenlehrer";
 CREATE ROLE "Fachlehrer";
 CREATE ROLE "Schueler";
 
-DROP USER IF EXISTS 'java'@'localhost';
-CREATE USER 'java'@'localhost' IDENTIFIED BY 'ultrageheim';
+--============
+/* Benutzer */
+--============
+DROP USER IF EXISTS 'localuser'@'localhost';
+DROP USER IF EXISTS 'remoteuser'@'localhost';
+CREATE USER 'localuser'@'localhost' IDENTIFIED BY 'ultrageheim';
+CREATE USER 'remoteuser'@'localhost' IDENTIFIED BY 'ultrageheim';
