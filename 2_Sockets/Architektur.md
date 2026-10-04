@@ -6,12 +6,15 @@
         |__callable statements, result set; UDP
         |
     [Server-socket]
-        |
+        ^
+        |--JSON(DATAS)
         |--JSON(resultsets) 
         v
-    {Netzwerk} http over tls TCP
+    /||\\/|\|\
+    {Netzwerk} http over tls TCP -Wurmloch
+    \||\//\|\/
         ^
-        |__JSON(Datas) bsp. username, passwort.hash / prpert stmt -> crud ops an Datenbank
+        |__JSON(DATAS) bsp. username, passwort.hash / prpert stmt -> crud ops an Datenbank
         |
         |--Daten fuer die Frontend ausgabe
         v
