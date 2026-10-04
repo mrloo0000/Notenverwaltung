@@ -2,7 +2,8 @@
 
 <pre>
     [Datenbank]
-        ^__callable statements, result set;
+        ^
+        |__callable statements, result set;
         |
     [Server-socket]
         |
