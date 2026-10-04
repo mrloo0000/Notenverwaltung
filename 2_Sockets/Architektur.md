@@ -25,7 +25,7 @@
     [Frontend-socket](ip a:xxx.xxx.xxx.xxx/xx)
         ^
         |__DATAS UDP
-        |
+        |--Berechtigungsmatrix als algoritmus matrix -> privilegien fuer cud und r
         |--DATAS UDP
         v
     [Frontend]
