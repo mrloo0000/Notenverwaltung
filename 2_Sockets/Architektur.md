@@ -18,7 +18,11 @@
         |
         |--Daten fuer die Frontend ausgabe
         v
-    [Client-socket]
+    [Client-socket] -Schueler / -Lehrer / -Secreteriat
+        ^
+        |__DATAS UDP von/an(ip a)
+        v
+    [Frontend-socket](ip a:xxx.xxx.xxx.xxx/xx)
         ^
         |__DATAS UDP
         |
