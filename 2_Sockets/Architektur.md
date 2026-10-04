@@ -3,7 +3,7 @@
 <pre>
     [Datenbank]
         ^
-        |__callable statements, result set; UDP
+        |__callable statements, result set, JDBC; UDP
         |
     [Server-socket]
         ^
