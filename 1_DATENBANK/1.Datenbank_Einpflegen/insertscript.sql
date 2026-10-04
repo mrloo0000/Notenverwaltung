@@ -58,15 +58,14 @@ CREATE TABLE Abteilung(
 -- ==========================
 
 CREATE TABLE Klasse(
-    benutzer_klasse NOT NULL PRIMARY KEY,    --jeder Benutzer darf max. 1mal pro klasse enthalten sein
-    klassen_id INT NOT NULL,
+    klassen_id INT AUTO_INCREMENT PRIMARY KEY,
     abteilungs_id INT NOT NULL,
     schueler_id INT DEFAULT NULL,
     klassenlehrer_id INT DEFAULT NULL,
     klassenname VARCHAR(20) NOT NULL,
     aktiv BOOLEAN DEFAULT TRUE,
 
-    CONSTRAINT benutzer_klasse UNIQUE(klassen_id, schueler_id, klassenlehrer_id),
+    CONSTRAINT uq_benutzer_klasse UNIQUE(klassenname, schueler_id, klassenlehrer_id),  --Bei Klassenlehrer -> schueler_id = NULL
     CONSTRAINT uq_klasse UNIQUE (abteilungs_id, klassenname),
 
     CONSTRAINT fk_klasse_benutzer
