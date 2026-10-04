@@ -10,7 +10,7 @@
         v
     {Netzwerk} http over tls
         ^
-        |__JSON(Datas) bsp. username, passwort.hash / crud ops an Datenbank
+        |__JSON(Datas) bsp. username, passwort.hash / prpert stmt -> crud ops an Datenbank
         |
         |--Daten fuer die Frontend ausgabe
         v
