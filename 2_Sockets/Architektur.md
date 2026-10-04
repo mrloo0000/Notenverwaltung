@@ -3,13 +3,13 @@
 <pre>
     [Datenbank]
         ^
-        |__callable statements, result set;
+        |__callable statements, result set; UDP
         |
     [Server-socket]
         |
-        |--JSON(resultsets)
+        |--JSON(resultsets) 
         v
-    {Netzwerk} http over tls
+    {Netzwerk} http over tls TCP
         ^
         |__JSON(Datas) bsp. username, passwort.hash / prpert stmt -> crud ops an Datenbank
         |
@@ -17,9 +17,9 @@
         v
     [Client-socket]
         ^
-        |__DATAS
+        |__DATAS UDP
         |
-        |--DATAS
+        |--DATAS UDP
         v
     [Frontend]
 </pre>
