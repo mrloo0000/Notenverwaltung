@@ -24,3 +24,7 @@
 </pre>
 <br>
 <hr>
+<br>
+<p>Was ist sicherer?</p>
+<p>1. Rollen & rechtevergabe in der Datenbank?</p>
+<p>2. Rechte auf minimum begraenzen und Rechte vergabe ueber den Socket steuern?</p>
