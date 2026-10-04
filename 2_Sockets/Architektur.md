@@ -36,6 +36,7 @@
 <h3>Benoetigte Sockets</h3>
 <br>
 <p>-1. Server socket</p>
+<p> __|---berechtigungs check matrix</p>
 <p>-2. Client_Schueler socket--------|</p>
 <p>-3. Client_Lehrer socket------------|----5.Frontend_socket----FRONTEND</p>
 <p>-4. Client_Secretery socket-------|</p>
