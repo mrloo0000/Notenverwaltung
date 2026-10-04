@@ -25,6 +25,14 @@
 <br>
 <hr>
 <br>
+<h3>Benoetigte Sockets</h3>
+<br>
+<p>-1. Server socket</p>
+<p>-2. Client_Schueler socket--------|</p>
+<p>-3. Client_Lehrer socket----------|--------FRONTEND</p>
+<p>-4. Client_Secretery socket-------|</p>
 <p>Was ist sicherer?</p>
 <p>1. Rollen & rechtevergabe in der Datenbank?</p>
 <p>2. Rechte auf minimum begraenzen und Rechte vergabe ueber den Socket steuern?</p>
+<br>
+<hr>
