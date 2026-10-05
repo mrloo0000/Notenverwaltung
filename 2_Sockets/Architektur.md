@@ -18,8 +18,9 @@
         |
         |--Daten fuer die Frontend ausgabe
         v
-    [Client-sockets] -Schueler / -Lehrer / -Secreteriat&Abteilungsleiter AUFGABE: JSON empfangen, entpacken und binaerdaten an das jeweilige frontend socket senden
-        ^
+    [Client-sockets] -Schueler / -Lehrer / -Secreteriat&Abteilungsleiter AUFGABE: JSON empfangen, 
+        ^                       entpacken und binaerdaten an das jeweilige frontend socket senden.
+        |
         |__DATAS UDP von/an (ip a) als binaerdaten
         v
     [Frontend-socket](ip a:xxx.xxx.xxx.xxx/xx)
