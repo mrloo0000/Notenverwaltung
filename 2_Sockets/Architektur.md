@@ -7,21 +7,21 @@
         |
     [Backend]    //included server-socket
         ^
-        |--Binaerdaten fuer Callable Statements bsp.{b4, 3, 7, et, 9342}
+        |--daten 
         |--JSON(resultsets) 
         v
     /||\\/|\|\
     {Netzwerk} http over tls TCP -Wurmloch
     \||\//\|\/
         ^
-        |__JSON(DATAS) bsp. username, passwort.hash / prpert stmt -> crud ops an Datenbank
+        |__Daten {aktuelle berechtigungen, Cstmt id oder name, status}
         |
-        |--Daten fuer die Frontend ausgabe
+        |--Daten fuer die Frontend ausgabe(JSON)
         v
     [Client-sockets] -Schueler / -Lehrer / -Secreteriat&Abteilungsleiter AUFGABE: JSON empfangen, 
-        ^                       entpacken und binaerdaten an das jeweilige frontend socket senden.
+        ^                            entpacken und daten an das jeweilige frontend socket senden.
         |
-        |__DATAS UDP von/an (ip a) als binaerdaten
+        |__DATAS UDP von/an (ip a) als daten bsp.{23, tim, ita41, et, 2, 1, 2}
         v
     [Frontend-socket](ip a:xxx.xxx.xxx.xxx/xx)
         ^
