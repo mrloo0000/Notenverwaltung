@@ -7,7 +7,7 @@
         |
     [Backend]    //included server-socket
         ^
-        |--JSON(DATAS)
+        |--Binaerdaten fuer Callable Statements
         |--JSON(resultsets) 
         v
     /||\\/|\|\
