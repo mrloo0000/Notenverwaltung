@@ -5,7 +5,7 @@
         ^
         |__callable statements, result set, JDBC; UDP
         |
-    [Server-socket]
+    [Backend]    //included server-socket
         ^
         |--JSON(DATAS)
         |--JSON(resultsets) 
