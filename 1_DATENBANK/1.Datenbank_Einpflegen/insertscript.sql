@@ -16,9 +16,9 @@ DROP TABLE IF EXISTS Berechtigungen;
 DROP TABLE IF EXISTS Klasse;
 DROP TABLE IF EXISTS Abteilung;
 DROP TABLE IF EXISTS Benutzer;
-DROP TABLE IF EXISTS moduleHistory;
-DROP TABLE IF EXISTS moduleProtokolierung;
-DROP TABLE IF EXISTS moduleSicherheit;
+DROP TABLE IF EXISTS moduleHistory;         --coming soon
+DROP TABLE IF EXISTS moduleProtokolierung;  --coming soon
+DROP TABLE IF EXISTS moduleSicherheit;      --coming soon
 
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -34,6 +34,23 @@ CREATE TABLE Benutzer(
     vorname VARCHAR(100) NOT NULL,
     passwort VARCHAR(255) NOT NULL,
     aktiv BOOLEAN DEFAULT TRUE,
+
+-- ==========================
+-- BILDUNGSGANG
+-- ==========================
+
+CREATE TABLE Bildungsgang(
+    bildungsgangid INT AUTO_INCREMENT PRIMARY KEY,
+    abteilungsid INT,
+    bezeichnung VARCHAR(20),
+
+    CONSTRAINT fk_bildungsgang_abteilung
+        FOREIGN KEY (abteilungsid)
+        REFERENCES Abteilung(abteilungs_id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+)
+
 
 -- ==========================
 -- ABTEILUNG
@@ -60,19 +77,12 @@ CREATE TABLE Abteilung(
 CREATE TABLE Klasse(
     klassen_id INT AUTO_INCREMENT PRIMARY KEY,
     abteilungs_id INT NOT NULL,
-    schueler_id INT DEFAULT NULL,
     klassenlehrer_id INT DEFAULT NULL,
     klassenname VARCHAR(20) NOT NULL,
     aktiv BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT uq_benutzer_klasse UNIQUE(klassenname, schueler_id, klassenlehrer_id),  --Bei Klassenlehrer -> schueler_id = NULL
     CONSTRAINT uq_klasse UNIQUE (abteilungs_id, klassenname),
-
-    CONSTRAINT fk_klasse_benutzer
-        FOREIGN KEY(schueler_id)
-        REFERENCES Benutzer(user_id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE,
 
     CONSTRAINT fk_klasse_abteilung
         FOREIGN KEY (abteilungs_id)
@@ -94,26 +104,25 @@ CREATE TABLE Klasse(
 
 /*BEISPIEL MATRIX
 
-| user_id | rolle            | abteilung | klasse | unterricht | schueler |
-| ------: | ---------------- | --------: | -----: | ---------: | -------: |
-|       1 | Administrator    |      NULL |   NULL |       NULL |     NULL |
-|       2 | Abteilungsleiter |         1 |   NULL |       NULL |     NULL |
-|       5 | Klassenlehrer    |         1 |      3 |       NULL |     NULL |
-|       7 | Fachlehrer       |         1 |      3 |         12 |     NULL |
-|      20 | Schueler         |         1 |      3 |       NULL |       20 |
+| user_id | rolle            | abteilung | klasse | bildungsgang |  
+| ------: | ---------------- | --------: | -----: | ---------:   | 
+|       1 | Administrator    |      NULL |   NULL |       NULL   |  bsp.   
+|       2 | Abteilungsleiter |         1 |   NULL |       NULL   |     
+|       5 | Klassenlehrer    |         1 |      3 |       NULL   |     
+|       7 | Fachlehrer       |         1 |      3 |         12   |     
+|      20 | Schueler         |      NULL |      3 |         12   |  
 
 */
 
 CREATE TABLE Berechtigungen(
     berechtigungs_id INT AUTO_INCREMENT PRIMARY KEY,
 
-    user_id INT NOT NULL,           -- Administrator user_id = 1                                                              --
-    abteilungs_id INT DEFAULT NULL,     -- Administrator = null,                                                                  -- 
-    klassen_id INT DEFAULT NULL,        -- Administrator = null, Abteilungsleiter = null,                                         --
-    unterricht_id INT DEFAULT NULL,     -- Administrator = null, Abteilungsleiter = null, Klassenlehrer = null, Schueler = null   --
-    schueler_id INT DEFAULT NULL,       -- Administrator = null, Abteilungsleiter = null, Klassenlehrer = null, Fachlehrer = null --
-
-    CONSTRAINT uq_user_rolle UNIQUE(user_id, rolle, abteilungs_id, klassen_id, unterricht_id, schueler_id),
+    user_id INT NOT NULL, 
+    abteilungs_id INT DEFAULT NULL,   
+    bildungsgangid INT DEFAULT NULL, 
+    klassen_id INT DEFAULT NULL,    
+    unterricht_id INT DEFAULT NULL,  
+    rollen_id INT   
 
     CONSTRAINT fk_berechtigung_user
         FOREIGN KEY (user_id)
@@ -125,8 +134,27 @@ CREATE TABLE Berechtigungen(
         FOREIGN KEY (abteilungs_id)
         REFERENCES Abteilung(abteilungs_id)
         ON DELETE SET NULL
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_berechtigung_bildungsgang
+        FOREIGN KEY (bildungsgangid)
+        REFERENCES Bildungsgang(bildungsgangid)
+        ON UPDATE SET NULL
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_berechtigung_klasse
+        FOREIGN KEY (klassenid)
+        REFERENCES Klasse(klassen_id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_berechtigung_unterricht
+        FOREIGN KEY (unterricht_id)
+        REFERENCES Unterricht(unterricht_id)
+        ON DELETE SET NULL
         ON UPDATE CASCADE
 ) ENGINE=InnoDB;
+
 
 
 -- ==========================
@@ -248,10 +276,10 @@ CREATE TABLE Schuljahr(
     schuljahr_start DATE NOT NULL,
     bezeichnung VARCHAR(9) NOT NULL UNIQUE, -- ZB 2026/27
     status ENUM(
-        'aktuell',
-        'zukunft',
-        'beendet'
-    ) NOT NULL DEFAULT 'zukunft'
+        'aktuelol',
+        'zukunftuft',
+        'beeeendeeeeeet'
+    ) NOT NULL DEFAULT 'zukunftuft'
 ) ENGINE=InnoDB;
 
 -- ==========================
@@ -320,7 +348,7 @@ CREATE TABLE QuartalNote(
 
     CONSTRAINT fk_quartal_schueler
         FOREIGN KEY (schueler_id)
-        REFERENCES Schueler(schueler_id)
+        REFERENCES Benutzer(user_id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
 
@@ -332,13 +360,21 @@ CREATE TABLE QuartalNote(
 ) ENGINE=InnoDB;
 
 -- ==========================
+-- Halbjahrs Zeugniss     ?Zeugnis Objekt -> Abschluss Zeugnis setzt sich aus 2 Halbjahren zusammen
+-- ==========================
+/*
+CREATE TABLE HalbjahrZeugnis(
+    zeugnis_id INT AUTO_INCREMENT
+)
+*/
+
+-- ==========================
 -- ZEUGNISS
 -- ==========================
 
 CREATE TABLE Zeugnis(
-
     zeugnis_id INT AUTO_INCREMENT PRIMARY KEY,
-    halbjahr_id INT NOT NULL,
+    schuljahr_id INT DEFAULT NULL,
     schueler_id INT DEFAULT NULL,
     schueler_name VARCHAR(100) NOT NULL,
     schueler_vorname VARCHAR(100) NOT NULL,
@@ -347,14 +383,14 @@ CREATE TABLE Zeugnis(
     CONSTRAINT uq_zeugnis UNIQUE(halbjahr_id, schueler_id),
 
     CONSTRAINT fk_zeugnis_halbjahr
-        FOREIGN KEY (halbjahr_id)
-        REFERENCES Halbjahr(halbjahr_id)
+        FOREIGN KEY (schuljahr_id)
+        REFERENCES Halbjahr(schuljahr_id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
 
-    CONSTRAINT fk_zeugnis_schueler
+    CONSTRAINT fk_zeugnis_benutzer
         FOREIGN KEY (schueler_id)
-        REFERENCES Schueler(schueler_id)
+        REFERENCES Benutzer(user_id)
         ON DELETE SET NULL
         ON UPDATE CASCADE
 
@@ -411,19 +447,17 @@ CREATE TABLE moduleSicherheit(
 ) ENGINE=InnoDB;
 */
 
---==========
-/* ROLLEN */
---==========
-CREATE ROLE "Administrator";
+/**********/
+-- ROLLEN--
+/**********/
+CREATE ROLE "Administrator"; --oder schululeiter
 CREATE ROLE "Abteilungsleiter";
 CREATE ROLE "Klassenlehrer";
 CREATE ROLE "Fachlehrer";
 CREATE ROLE "Schueler";
 
---============
-/* Benutzer */
---============
 DROP USER IF EXISTS 'localuser'@'localhost';
 DROP USER IF EXISTS 'remoteuser'@'localhost';
 CREATE USER 'localuser'@'localhost' IDENTIFIED BY 'ultrageheim';
 CREATE USER 'remoteuser'@'localhost' IDENTIFIED BY 'ultrageheim';
+
