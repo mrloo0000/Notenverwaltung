@@ -6,6 +6,7 @@
 5. c frontend mit java backend verbinden ueber die sockets 
 6. c frontend design und logik
 Probleme durchgehen und loesungen suchen
+diese Datei ueberarbeiten LOL
 
 
 
