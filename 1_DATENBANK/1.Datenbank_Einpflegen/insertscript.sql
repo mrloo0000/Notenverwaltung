@@ -13,6 +13,7 @@ DROP TABLE IF EXISTS Leistungen;
 DROP TABLE IF EXISTS Unterricht;
 DROP TABLE IF EXISTS Fach;
 DROP TABLE IF EXISTS Berechtigungen;
+DROP TABLE IF EXISTS Berechtigungszuweisung;
 DROP TABLE IF EXISTS Klasse;
 DROP TABLE IF EXISTS Abteilung;
 DROP TABLE IF EXISTS Benutzer;
@@ -155,6 +156,23 @@ CREATE TABLE Berechtigungen(
         ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
+-- ==========================
+-- Berechtigungszuweisung ===
+-- ==========================
+
+CREATE TABLE Berechtigungszuweisung(
+    zuweisungs_id INT AUTO_INCREMENT PRIMARY KEY,
+    berechtigungs_id NOT NULL,
+    anwendungsfall_id NOT NULL,    -- jede Procedure bekommt eine Anwendungsfallid - bsp procCreatenewUser ===> Anwendungsfall1 ==> anwendungsfall_id => 1 
+
+    CONSTRAINT fk_berechtigungszuweisung_berechtigung
+        FOREIGN KEY (berechtigungs_id)
+        REFERENCES Berechtigungen (berechtigungs_id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    -- anwendungsfaelle als tabelle abbilden ???
+) ENGINE=InnoDB;
 
 
 -- ==========================
