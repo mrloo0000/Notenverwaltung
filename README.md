@@ -24,6 +24,7 @@
 <br>
 <h3><b>Prototypen:</b></h3>
 <p>-Java Backend mit Session konstruktor</p>
+<p>-- Der Prototyp wird irgendwann ueberarbeitet und ist nur ein kleines beispiel wie Java mit einer Datenbank kommunizieren koennte LOL</p>
 <hr>
 <br>
 
@@ -34,4 +35,3 @@
 <p>-Webinterface  - Offline</p>
 <hr>
 <br>
-<h2>Das Projekt ist Opensource - Github projekte sind auch gut fuer die Jobsuche ;)</h2>
