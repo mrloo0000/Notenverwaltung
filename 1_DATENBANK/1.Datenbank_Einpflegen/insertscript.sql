@@ -17,9 +17,9 @@ DROP TABLE IF EXISTS Berechtigungszuweisung;
 DROP TABLE IF EXISTS Klasse;
 DROP TABLE IF EXISTS Abteilung;
 DROP TABLE IF EXISTS Benutzer;
-DROP TABLE IF EXISTS moduleHistory;         --coming soon
-DROP TABLE IF EXISTS moduleProtokolierung;  --coming soon
-DROP TABLE IF EXISTS moduleSicherheit;      --coming soon
+DROP TABLE IF EXISTS moduleHistory;         --coming soon --historische datenbestaende wie Noten
+DROP TABLE IF EXISTS moduleProtokolierung;  --coming soon --crud operationen
+DROP TABLE IF EXISTS moduleSicherheit;      --coming soon --logging
 
 SET FOREIGN_KEY_CHECKS = 1;
 
